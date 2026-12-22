@@ -15,7 +15,7 @@ class TestCalculator(unittest.TestCase):
 
     def test_addition(self):
 
-        self.assertEqual(add(10, 5), 5)
+        self.assertEqual(add(10, 5), 15)
 
 
 
