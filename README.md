@@ -4,9 +4,7 @@
 
 ## Project Description
 
-This project demonstrates a Continuous Integration (CI) pipeline
-
-for a Python-based command-line calculator application.
+This project demonstrates a Continuous Integration (CI) pipeline for a Python-based command-line calculator application.
 
 
 
