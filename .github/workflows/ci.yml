@@ -1,0 +1,73 @@
+name: Calculator CI Pipeline
+
+
+
+on:
+
+  push:
+
+    branches: [main]
+
+  pull_request:
+
+    branches: [main]
+
+
+
+jobs:
+
+  build-test:
+
+    runs-on: ubuntu-latest
+
+
+
+    steps:
+
+      - name: Checkout source code
+
+        uses: actions/checkout@v4
+
+
+
+      - name: Set up Python
+
+        uses: actions/setup-python@v5
+
+        with:
+
+          python-version: "3.12"
+
+
+
+      - name: Source code check
+
+        run: python -m compileall -q run.py app tests
+
+
+
+      - name: Build package
+
+        run: |
+
+          mkdir -p dist
+
+          zip -r "dist/calculator-${{ github.run_number }}.zip" run.py app README.md requirements.txt
+
+
+
+      - name: Run automated tests
+
+        run: python -m unittest discover -s tests -v
+
+
+
+      - name: Upload build artifact
+
+        uses: actions/upload-artifact@v4
+
+        with:
+
+          name: calculator-build-${{ github.run_number }}
+
+          path: dist/*.zip
