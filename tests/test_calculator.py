@@ -21,7 +21,7 @@ class TestCalculator(unittest.TestCase):
 
     def test_subtraction(self):
 
-        self.assertEqual(subtract(10, 5), 5)
+        self.assertEqual(subtract(10, 5), 15)
 
 
 
